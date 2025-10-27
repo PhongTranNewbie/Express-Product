@@ -1,12 +1,9 @@
 import app from './app.js';
 import sequelize from './config/db.js';
 import Product from './models/product.js';
+import User from './models/users.js';
 
 const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
 
 async function startServer() {
     try {
