@@ -6,6 +6,9 @@ import {
     updateProduct,
     deleteProduct
 } from '../controllers/productController.js';
+import { verifyToken } from '../middlewares/verifyToken.js';
+import { productDTO } from '../dto/product.dto.js';
+import { validationResult } from 'express-validator';
 
 const router = express.Router();
 
@@ -123,7 +126,13 @@ router.get('/:id', getProductById);
  *       400:
  *         description: Invalid input
  */
-router.post('/', createProduct);
+router.post('/', verifyToken, productDTO, (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+}, createProduct);
 
 /**
  * @swagger
@@ -160,7 +169,13 @@ router.post('/', createProduct);
  *       404:
  *         description: Product not found
  */
-router.put('/:id', updateProduct);
+router.put('/:id', verifyToken, productDTO, (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+    next();
+}, updateProduct);
 
 /**
  * @swagger
@@ -183,6 +198,6 @@ router.put('/:id', updateProduct);
  *       500:
  *         description: Internal server error
  */
-router.delete('/:id', deleteProduct);
+router.delete('/:id', verifyToken, deleteProduct);
 
 export default router;
